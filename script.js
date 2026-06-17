@@ -6,15 +6,16 @@ function signup() {
     let students = JSON.parse(localStorage.getItem("students")) || [];
 
     students.push({
-        name: name,
-        email: email,
-        password: password
+        name,
+        email,
+        password
     });
 
     localStorage.setItem("students", JSON.stringify(students));
 
     alert("Signup Successful!");
 }
+
 function login() {
     let email = document.getElementById("loginEmail").value;
     let password = document.getElementById("loginPassword").value;
@@ -26,30 +27,20 @@ function login() {
     );
 
     if (user) {
-        alert("Login Successful!");
         document.getElementById("dashboard").style.display = "block";
         document.getElementById("count").innerText = students.length;
+        alert("Login Successful!");
     } else {
         alert("Invalid Email or Password");
     }
 }
 
 function togglePassword() {
-    let password = document.getElementById("password");
-
-    if (password.type === "password") {
-        password.type = "text";
-    } else {
-        password.type = "password";
-    }
+    let pass = document.getElementById("password");
+    pass.type = pass.type === "password" ? "text" : "password";
 }
 
 function toggleLoginPassword() {
-    let password = document.getElementById("loginPassword");
-
-    if (password.type === "password") {
-        password.type = "text";
-    } else {
-        password.type = "password";
-    }
+    let pass = document.getElementById("loginPassword");
+    pass.type = pass.type === "password" ? "text" : "password";
 }
